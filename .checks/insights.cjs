@@ -112,6 +112,16 @@ async function page(slug, query = '') { const res = await api.renderInsights({en
   assert.ok(!read('assets/site.js').includes('var meta = pd.meta || g.seo'));
   const learning = ['more-answers-but-is-learning-easier', 'mistaking-what-ai-knows-for-what-i-understand', 'the-same-ai-does-not-mean-the-same-opportunity-to-learn', 'what-we-need-to-learn-beyond-using-ai', 'how-shall-we-learn-and-live-with-ai'];
   saved.posts.push(...learning.map((slug, i) => sample('l' + (i + 1), 'Learning ' + (i + 1), slug, '2099-10-' + (16 + i * 2))));
+  // Optional publish time (KST): defaults to 9:00 AM, rejects bad values, shows on schedule pages.
+  assert.equal(api.publicationTime({ date: '2026-12-02', time: '12:00' }), Date.UTC(2026, 11, 2, 3));
+  assert.equal(api.publicationTime({ date: '2026-12-02', time: '' }), Date.UTC(2026, 11, 2, 0));
+  assert.equal(api.publicationTime({ date: '2026-12-02', time: '25:00' }), Date.UTC(2026, 11, 2, 0));
+  assert.equal((await manage('POST', { revision: saved.revision, post: { ...sample('', 'Bad time', 'bad-time', '2099-01-01'), id: '', time: '25:00' } })).status, 400);
+  saved.posts.push({ ...sample('noon', 'Noon post', 'noon-post', '2099-12-02'), time: '12:00' });
+  const noon = (await page('noon-post')).html;
+  assert.match(noon, /December 2, 2099 at 12:00 PM/);
+  assert.match(noon, /datetime="2099-12-02T12:00:00\+09:00"/);
+  saved.posts = saved.posts.filter(post => post.slug !== 'noon-post');
   // Episode series label as "Ep.01", not "Part 1 of 4".
   saved.posts.push(sample('v1', 'Video 1', 'just-became-the-video-person', '2026-01-01'));
   const videoIndex = (await page(undefined, '?series=First%20Time%20on%20Video')).html;

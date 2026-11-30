@@ -10,7 +10,8 @@
     return fetch('/api/posts', { method: method, headers: { 'content-type': 'application/json' }, body: data ? JSON.stringify(data) : undefined })
       .then(function (r) { if (r.status === 401) { expired(); throw new Error('unauthorized'); } return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'network'); return j; }); });
   }
-  function isFuture(post) { return post.status === 'published' && new Date(post.date + 'T09:00:00+09:00').getTime() > Date.now(); }
+  function clock(post) { return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(post.time || '') ? post.time : '09:00'; }
+  function isFuture(post) { return post.status === 'published' && new Date(post.date + 'T' + clock(post) + ':00+09:00').getTime() > Date.now(); }
   function discard() { return !dirty || window.confirm('Discard unsaved article changes?'); }
   function choose(post) { if (busy || !discard()) return; selected = JSON.parse(JSON.stringify(post)); dirty = false; render(); }
   function field(form, label, key, type, max) {
@@ -45,6 +46,7 @@
     field(fields, 'Title', 'title', 'text', 160);
     field(fields, 'Article URL · /insights/', 'slug', 'text', 100);
     field(fields, 'Date', 'date', 'date', 10);
+    field(fields, 'Publish time · KST, blank = 9:00 AM', 'time', 'time', 5);
     field(fields, 'Category', 'category', 'text', 60);
     field(fields, 'Summary', 'summary', 'textarea', 500);
     field(fields, 'Hashtags · separate with spaces, for example #Video #Media', 'hashtags', 'text', 500);
@@ -67,7 +69,7 @@
         store = await request(method, { revision: store.revision, post: outgoing });
         selected = method === 'DELETE' ? null : JSON.parse(JSON.stringify(store.posts.find(function (p) { return outgoing.id ? p.id === outgoing.id : p.slug === outgoing.slug.trim(); })));
         dirty = false; render();
-        var doneText = method === 'DELETE' ? 'Article deleted.' : outgoing.status === 'published' && isFuture(outgoing) ? 'Scheduled. The full article stays private until 9:00 AM KST on the selected date.' : outgoing.status === 'published' ? 'Published. Your article is live.' : 'Draft saved. Only you can see it.';
+        var doneText = method === 'DELETE' ? 'Article deleted.' : outgoing.status === 'published' && isFuture(outgoing) ? 'Scheduled. The full article stays private until the selected date and time (KST).' : outgoing.status === 'published' ? 'Published. Your article is live.' : 'Draft saved. Only you can see it.';
         var done = node('p', doneText, 'ad-msg ad-ok'); done.setAttribute('role','status'); panel.appendChild(done);
       } catch (err) { status.textContent = errorText(err.message); status.className = 'ad-msg ad-err'; }
       finally { busy = false; fields.disabled = false; add.disabled = false; list.inert = false; }

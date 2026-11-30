@@ -1,4 +1,4 @@
-import { readPosts, publishedPosts } from '../api/_posts.js';
+import { readPosts, publishedPosts, publicationISO } from '../api/_posts.js';
 
 // RSS 2.0 for published articles: title, link, summary and date only.
 // Drafts and future-dated articles never appear; bodies stay on the site.
@@ -9,7 +9,7 @@ function xml(value) {
   return String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[char]);
 }
 function published(post) {
-  return new Date(post.date + 'T09:00:00+09:00');
+  return new Date(publicationISO(post));
 }
 
 export async function onRequestGet({ env }) {

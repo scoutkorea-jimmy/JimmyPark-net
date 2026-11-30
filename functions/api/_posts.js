@@ -7,8 +7,15 @@ export async function readPosts(env) {
   if (typeof saved.revision !== 'string' || !Array.isArray(saved.posts)) throw new Error('invalid_post_store');
   return saved;
 }
+// Publication moment in KST: the post's optional "HH:MM" time, otherwise 9:00 AM.
+export function publishClock(post) {
+  return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(post.time || '') ? post.time : '09:00';
+}
+export function publicationISO(post) {
+  return post.date + 'T' + publishClock(post) + ':00+09:00';
+}
 export function publicationTime(post) {
-  return new Date(post.date + 'T09:00:00+09:00').getTime();
+  return new Date(publicationISO(post)).getTime();
 }
 export function publishedPosts(store) {
   const now = Date.now();
@@ -34,14 +41,15 @@ export async function managePosts({ request, env }) {
     if (index < 0) return json({ ok: false, error: 'not_found' }, 404);
     store.posts.splice(index, 1);
   } else {
-    const limits = { title: 160, slug: 100, category: 60, summary: 500, body: 50000, hashtags: 500, image: 500, imageAlt: 300, date: 10 };
+    const limits = { title: 160, slug: 100, category: 60, summary: 500, body: 50000, hashtags: 500, image: 500, imageAlt: 300, date: 10, time: 5 };
     const post = {};
     for (const [key, max] of Object.entries(limits)) {
-      const value = incoming[key] === undefined && ['hashtags', 'image', 'imageAlt'].includes(key) ? '' : incoming[key];
+      const value = incoming[key] === undefined && ['hashtags', 'image', 'imageAlt', 'time'].includes(key) ? '' : incoming[key];
       if (typeof value !== 'string' || value.length > max) return json({ ok: false, error: 'invalid_' + key }, 400);
       post[key] = value.trim();
     }
     if (!post.title) return json({ ok: false, error: 'title_required' }, 400);
+    if (post.time && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(post.time)) return json({ ok: false, error: 'invalid_time' }, 400);
     if (post.hashtags && !/^#[^\s#]+(?:\s+#[^\s#]+)*$/u.test(post.hashtags)) return json({ ok: false, error: 'invalid_hashtags' }, 400);
     if (post.image && !/^(?:\/assets\/img\/[A-Za-z0-9._/-]+|https:\/\/[^\s]+)$/u.test(post.image)) return json({ ok: false, error: 'invalid_image' }, 400);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) return json({ ok: false, error: 'invalid_slug' }, 400);

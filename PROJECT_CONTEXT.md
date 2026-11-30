@@ -39,6 +39,9 @@ v0.33.7: `SERIES_BOOKS` maps a series name to its book; published articles in th
 "Get the book on Amazon" button (`bookCTA`, reuses `.insight-cta`). First Time on Video → https://www.amazon.com/dp/B0H5WBY79G.
 v0.33.8: the book block is its own outlined card (`.insight-book`, not `.insight-cta`) with the cover
 `assets/img/books/so-youre-making-the-video.jpg` (423x600, from the Kindle cover), so it no longer looks like the response CTA.
+v0.33.11: posts accept an optional `time` ("HH:MM", KST; blank = 09:00) used by `publicationTime`/`publicationISO`
+for scheduling, RSS, datetime attributes and the "at 12:00 PM" label; Admin has a "Publish time" field. Ep.02
+`five-questions-before-you-film` (cover `first-time-video-2.jpg`) is scheduled for 2026-12-02 12:00 KST.
 
 2026-10-04: five English essays, `Learning in an Age of Easy Answers`, are stored in
 remote `insights:v1`, scheduled for 16, 18, 20, 22 and 24 October 2026 at 09:00 KST.
