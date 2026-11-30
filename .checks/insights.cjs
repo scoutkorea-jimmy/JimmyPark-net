@@ -122,6 +122,9 @@ async function page(slug, query = '') { const res = await api.renderInsights({en
   const videoDetail = (await page('just-became-the-video-person')).html;
   assert.match(videoDetail, /<a class="btn btn-primary site-button" href="https:\/\/www\.amazon\.com\/dp\/B0H5WBY79G" target="_blank" rel="noopener noreferrer">Get the book on Amazon/);
   assert.ok(!(await page(learning[0])).html.includes('insight-book'));
+  assert.match(videoDetail, /<img class="insight-book-cover" src="\/assets\/img\/books\/so-youre-making-the-video\.jpg" alt="Cover of So You’re Making the Video"/);
+  assert.ok(!videoDetail.includes('insight-cta insight-book'));
+  assert.ok(fs.existsSync(path.join(root, 'assets/img/books/so-youre-making-the-video.jpg')));
   saved.posts = saved.posts.filter(post => post.slug !== 'just-became-the-video-person');
   const learningIndex = (await page(undefined, '?series=Learning%20in%20an%20Age%20of%20Easy%20Answers')).html;
   assert.equal((learningIndex.match(/class="insight-list-item"/g) || []).length, 5);

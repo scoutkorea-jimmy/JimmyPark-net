@@ -81,12 +81,17 @@ const SERIES_BOOKS = {
     title: 'So You’re Making the Video',
     subtitle: 'A First-Timer’s Field Guide to Phone Video for Youth Programs, After-School Clubs, and Small Nonprofits',
     url: 'https://www.amazon.com/dp/B0H5WBY79G',
+    cover: '/assets/img/books/so-youre-making-the-video.jpg',
   },
 };
 function bookCTA(post) {
   const book = SERIES_BOOKS[seriesInfo(post)?.name];
   if (!book) return '';
-  return '<aside class="insight-cta insight-book"><p class="eyebrow">The book behind this series</p><h2>' + escapeHTML(book.title) + '</h2><p>' + escapeHTML(book.subtitle) + '. Kindle and paperback on Amazon.</p><a class="btn btn-primary site-button" href="' + escapeHTML(book.url) + '" target="_blank" rel="noopener noreferrer">Get the book on Amazon<span class="msym" aria-hidden="true">open_in_new</span></a></aside>';
+  const link = (inner, cls, label) => '<a class="' + cls + '" href="' + escapeHTML(book.url) + '" target="_blank" rel="noopener noreferrer"' + (label ? ' aria-label="' + escapeHTML(label) + '"' : '') + '>' + inner + '</a>';
+  return '<aside class="insight-book" aria-label="The book behind this series">' +
+    link('<img class="insight-book-cover" src="' + escapeHTML(book.cover) + '" alt="Cover of ' + escapeHTML(book.title) + '" width="423" height="600" loading="lazy" decoding="async">', 'insight-book-cover-link', book.title + ' on Amazon') +
+    '<div class="insight-book-text"><p class="eyebrow">The book behind this series</p><h2>' + escapeHTML(book.title) + '</h2><p>' + escapeHTML(book.subtitle) + '. Kindle and paperback on Amazon.</p>' +
+    link('Get the book on Amazon<span class="msym" aria-hidden="true">open_in_new</span>', 'btn btn-primary site-button') + '</div></aside>';
 }
 const PAGE_SIZE = 5;
 const DEFAULT_IMAGE = 'https://jimmypark.net/assets/img/og/articles.png?v=0.22.1';
