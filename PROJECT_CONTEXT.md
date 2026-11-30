@@ -29,6 +29,11 @@ Verify with `node .checks/quotly-redirect.cjs` and public HTTP checks. Preserve 
 
 # Current work
 
+2026-12-01 (v0.33.5): article cover `assets/img/og/first-time-video-1.jpg` (1200x630, from the owner's
+ChatGPT-made collage illustration for *So You're Making the Video*) added for the new series
+"First Time on Video" Ep.01, slug `just-became-the-video-person`, stored in remote `insights:v1`
+(published 2026-11-30 date so it is live immediately). Series chip/SERIES entry not added yet.
+
 2026-10-04: five English essays, `Learning in an Age of Easy Answers`, are stored in
 remote `insights:v1`, scheduled for 16, 18, 20, 22 and 24 October 2026 at 09:00 KST.
 Bodies contain 7,363 / 7,486 / 7,746 / 7,825 / 8,614 characters including spaces.
