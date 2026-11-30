@@ -72,6 +72,8 @@ const SERIES = {
   'the-same-ai-does-not-mean-the-same-opportunity-to-learn': { name: 'Learning in an Age of Easy Answers', part: 3, total: 5 },
   'what-we-need-to-learn-beyond-using-ai': { name: 'Learning in an Age of Easy Answers', part: 4, total: 5 },
   'how-shall-we-learn-and-live-with-ai': { name: 'Learning in an Age of Easy Answers', part: 5, total: 5 },
+  // Open-ended series numbered by episode (Ep.01, Ep.02 …) instead of "Part N of M".
+  'just-became-the-video-person': { name: 'First Time on Video', part: 1, episodes: true },
 };
 const PAGE_SIZE = 5;
 const DEFAULT_IMAGE = 'https://jimmypark.net/assets/img/og/articles.png?v=0.22.1';
@@ -104,6 +106,7 @@ const SERIES_TOPICS = {
   'The Work Behind the Work': 'how the work gets done',
   'Choices That Shape Good Work': 'the choices behind good work',
   'Learning in an Age of Easy Answers': 'learning with AI',
+  'First Time on Video': 'making video for your organization',
 };
 function responseTopic(post) {
   return SERIES_TOPICS[seriesInfo(post)?.name] || 'this topic';
@@ -116,7 +119,7 @@ function seriesList(post, posts) {
   const parts = posts.filter(p => seriesInfo(p)?.name === info.name).sort((a, b) => seriesPart(a) - seriesPart(b));
   if (parts.length < 2) return '';
   const items = parts.map(p => {
-    const label = '<span class="insight-series-part">Part ' + seriesPart(p) + '</span>';
+    const label = '<span class="insight-series-part">' + partName(info, seriesPart(p)) + '</span>';
     if (p.slug === post.slug) return '<li class="is-current" aria-current="page">' + label + '<span class="insight-series-title">' + escapeHTML(p.title) + '</span><span class="insight-series-note">Reading now</span></li>';
     return '<li>' + label + '<a class="lnk insight-series-title" href="/insights/' + escapeHTML(p.slug) + '">' + escapeHTML(p.title) + '</a>' + (isScheduled(p) ? '<span class="insight-series-note">' + escapeHTML(displayDate(p)) + '</span>' : '') + '</li>';
   }).join('');
@@ -128,6 +131,11 @@ function seriesPart(post) {
 }
 function seriesInfo(post) {
   return SERIES[post.slug] || null;
+}
+// "Ep.01" for episode series, otherwise "Part 2" (short) or "Part 2 of 5" (full).
+function partName(info, part, full) {
+  if (info.episodes) return 'Ep.' + String(part).padStart(2, '0');
+  return 'Part ' + part + (full ? ' of ' + (info.total || 4) : '');
 }
 
 function displayDate(post) {
@@ -195,8 +203,8 @@ function postList(items, scheduled = false) {
   return items.map(p => {
     const part = seriesPart(p);
     const info = seriesInfo(p);
-    const label = info ? info.name + ' · Part ' + part + ' of ' + (info.total || 4) : (p.category || 'Notes');
-    const action = scheduled ? 'View schedule' : (info ? 'Read Part ' + part : 'Read article');
+    const label = info ? info.name + ' · ' + partName(info, part, true) : (p.category || 'Notes');
+    const action = scheduled ? 'View schedule' : (info ? 'Read ' + partName(info, part) : 'Read article');
     return '<article class="insight-list-item"><div class="insight-list-meta"><span class="eyebrow">' + escapeHTML(label) + '</span><time datetime="' + escapeHTML(p.date + 'T09:00:00+09:00') + '">' + escapeHTML(displayDate(p)) + '</time></div><div class="insight-list-content"><h2><a class="lnk" href="/insights/' + escapeHTML(p.slug) + '">' + escapeHTML(p.title) + '</a></h2><p>' + escapeHTML(p.summary || p.body.slice(0, 180)) + '</p><a class="card-link" href="/insights/' + escapeHTML(p.slug) + '" aria-label="' + escapeHTML(action + ': ' + p.title) + '">' + action + '<span class="msym" aria-hidden="true">arrow_forward</span></a></div></article>';
   }).join('');
 }
@@ -225,12 +233,12 @@ export async function renderInsights({ env, request }, slug) {
   } else if (post && scheduled) {
     const part = seriesPart(post);
     const info = seriesInfo(post);
-    const seriesLabel = info ? info.name + ' · Part ' + part + ' of ' + (info.total || 4) : e(post.category || 'Notes');
+    const seriesLabel = info ? info.name + ' · ' + partName(info, part, true) : e(post.category || 'Notes');
     content = '<article class="site-section"><div class="site-container insight-reading-layout insight-reading-layout--scheduled"><div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(post.date + 'T09:00:00+09:00') + '">' + e(displayDate(post)) + '</time></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-scheduled"><p class="eyebrow">Scheduled article</p><h2>This article will be published on ' + e(displayDate(post)) + '.</h2><p>The full text will be available here when the article goes live.</p></div></div></div></article>';
   } else if (post) {
     const part = seriesPart(post);
     const info = seriesInfo(post);
-    const seriesLabel = info ? info.name + ' · Part ' + part + ' of ' + (info.total || 4) : e(post.category || 'Notes');
+    const seriesLabel = info ? info.name + ' · ' + partName(info, part, true) : e(post.category || 'Notes');
     content = '<article class="site-section"><div class="site-container insight-reading-layout">' + articleToc(post.body) + '<div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(post.date + 'T09:00:00+09:00') + '">' + e(displayDate(post)) + '</time><a class="lnk" rel="author" href="/#snapshot">By Jimmy Park</a></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-body">' + articleBody(post.body) + '</div>' + (post.hashtags ? '<div class="insight-tags" aria-label="Tags">' + hashtags(post.hashtags) + '</div>' : '') + shareLinks(url, post.title) + seriesList(post, posts) + '<aside class="insight-cta"><p class="eyebrow">Keep the conversation going</p><h2>What do you think?</h2><p>Share your perspective, questions, or a different experience of ' + e(responseTopic(post)) + '.</p><a class="btn btn-primary site-button" href="/contact?subject=Article%20response">Share your thoughts<span class="msym" aria-hidden="true">arrow_forward</span></a> <a class="btn btn-ghost site-button" href="/contact?subject=Lecture">Invite me to speak on this</a></aside></div></div></article>';
   } else {
     const matchesSeries = p => !seriesFilter || seriesInfo(p)?.name === seriesFilter;

@@ -112,6 +112,14 @@ async function page(slug, query = '') { const res = await api.renderInsights({en
   assert.ok(!read('assets/site.js').includes('var meta = pd.meta || g.seo'));
   const learning = ['more-answers-but-is-learning-easier', 'mistaking-what-ai-knows-for-what-i-understand', 'the-same-ai-does-not-mean-the-same-opportunity-to-learn', 'what-we-need-to-learn-beyond-using-ai', 'how-shall-we-learn-and-live-with-ai'];
   saved.posts.push(...learning.map((slug, i) => sample('l' + (i + 1), 'Learning ' + (i + 1), slug, '2099-10-' + (16 + i * 2))));
+  // Episode series label as "Ep.01", not "Part 1 of 4".
+  saved.posts.push(sample('v1', 'Video 1', 'just-became-the-video-person', '2026-01-01'));
+  const videoIndex = (await page(undefined, '?series=First%20Time%20on%20Video')).html;
+  assert.equal((videoIndex.match(/class="insight-list-item"/g) || []).length, 1);
+  assert.match(videoIndex, /First Time on Video · Ep\.01/);
+  assert.match(videoIndex, /Read Ep\.01/);
+  assert.ok(!videoIndex.includes('First Time on Video · Part'));
+  saved.posts = saved.posts.filter(post => post.slug !== 'just-became-the-video-person');
   const learningIndex = (await page(undefined, '?series=Learning%20in%20an%20Age%20of%20Easy%20Answers')).html;
   assert.equal((learningIndex.match(/class="insight-list-item"/g) || []).length, 5);
   assert.match(learningIndex, /class="insight-chip is-selected" href="\/insights\?series=Learning%20in%20an%20Age%20of%20Easy%20Answers"/);
