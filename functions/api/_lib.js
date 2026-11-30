@@ -21,6 +21,17 @@ export function clientIp(request) {
   return groups.slice(0, 4).map(g => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64";
 }
 
+// Before a KV value is replaced or deleted, keep the old value under
+// history:<key>:<ISO time> for HISTORY_DAYS. No API lists, reads or deletes
+// these keys, so an overwrite by mistake or by a stolen session can be undone
+// with wrangler (CLAUDE.md → Content history). Callers fail the save if this throws.
+export const HISTORY_DAYS = 90;
+export async function keepPrevious(env, key, type = "text") {
+  const old = await env.JP_KV.get(key, type);
+  if (old === null || old === undefined) return;
+  await env.JP_KV.put("history:" + key + ":" + new Date().toISOString(), old, { expirationTtl: HISTORY_DAYS * 86400 });
+}
+
 // Browser POSTs from this site carry an Origin equal to the request origin.
 export function sameSitePost(request) {
   return request.headers.get("Origin") === new URL(request.url).origin;

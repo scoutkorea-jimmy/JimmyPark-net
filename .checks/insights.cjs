@@ -11,7 +11,7 @@ const api = vm.runInNewContext(source + '; ({ managePosts, renderInsights, publi
 const { fixture, signInCookie } = require('./admin-session-fixture.cjs');
 const copy = value => JSON.parse(JSON.stringify(value));
 let saved = null, writes = 0;
-const env = { ...fixture().env, JP_KV: { get: async key => { assert.equal(key, 'insights:v1'); return saved && copy(saved); }, put: async (key,value) => { assert.equal(key,'insights:v1'); writes++; saved = JSON.parse(value); } } };
+const env = { ...fixture().env, JP_KV: { get: async key => { assert.equal(key, 'insights:v1'); return saved && copy(saved); }, put: async (key,value) => { if (key.startsWith('history:insights:v1:')) return; assert.equal(key,'insights:v1'); writes++; saved = JSON.parse(value); } } };
 let cookie;
 async function manage(method, data, authorized = true) {
   return api.managePosts({ env, request: new Request('https://admin.jimmypark.net/api/posts', { method, headers: authorized ? { Cookie: cookie, Origin: 'https://admin.jimmypark.net' } : {}, body: data === undefined ? undefined : typeof data === 'string' ? data : JSON.stringify(data) }) });

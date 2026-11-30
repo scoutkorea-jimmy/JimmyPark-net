@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../functions/api/content.js'), 'utf8').replace(/^import .*;\n/m, '').replace(/export async function/g, 'async function');
-const api = vm.runInNewContext(source + ';({ defaults: DEFAULT, get: onRequestGet, put: onRequestPut });', { URL, TextEncoder, json: (data, status = 200) => ({ ...data, status }), isAdmin: async () => true });
+const api = vm.runInNewContext(source + ';({ defaults: DEFAULT, get: onRequestGet, put: onRequestPut });', { URL, TextEncoder, json: (data, status = 200) => ({ ...data, status }), isAdmin: async () => true, keepPrevious: async () => {} });
 (async () => {
   const legacy = JSON.parse(JSON.stringify(api.defaults));
   legacy.updatedAt = '2026-09-20T09:54:59.274Z';

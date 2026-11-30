@@ -41,6 +41,22 @@ const load = file => import('data:text/javascript;base64,' + Buffer.from(readFil
   assert.equal(ipOf({ 'CF-Connecting-IP': '2001:0DB8:00aa:00bb:ffff:1:2:3' }), '2001:db8:aa:bb::/64');
   assert.equal(ipOf({ 'CF-Connecting-IP': '2001:db8::1' }), '2001:db8:0:0::/64');
   assert.equal(ipOf({ 'CF-Connecting-IP': '::1' }), '0:0:0:0::/64');
+  // Overwrites keep the previous value for 90 days under history:<key>:<time>.
+  const { keepPrevious } = await import('../functions/api/_lib.js');
+  const kvStore = new Map([['content', '{"v":1}']]); const ttls = [];
+  const memKv = { get: async key => kvStore.get(key) ?? null, put: async (key, value, opts) => { kvStore.set(key, value); ttls.push(opts?.expirationTtl); } };
+  await keepPrevious({ JP_KV: memKv }, 'content');
+  await keepPrevious({ JP_KV: memKv }, 'missing');
+  const historyKeys = [...kvStore.keys()].filter(key => key.startsWith('history:'));
+  assert.equal(historyKeys.length, 1);
+  assert.match(historyKeys[0], /^history:content:\d{4}-\d{2}-\d{2}T/);
+  assert.equal(kvStore.get(historyKeys[0]), '{"v":1}');
+  assert.deepEqual(ttls, [90 * 86400]);
+  // No route exposes history keys: the image endpoint only serves img:<id>.
+  for (const file of ['functions/api/content.js', 'functions/api/_posts.js', 'functions/api/image.js']) {
+    const src = readFileSync(file, 'utf8');
+    assert.doesNotMatch(src, /['"`]history:/, file + ' must not read or delete history keys directly');
+  }
   const post = origin => new Request('https://jimmypark.net/api/enquiry', { method: 'POST', headers: origin ? { Origin: origin } : {} });
   assert.equal(sameSitePost(post('https://jimmypark.net')), true);
   assert.equal(sameSitePost(post('https://evil.example')), false);

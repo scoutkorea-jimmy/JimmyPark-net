@@ -10,7 +10,7 @@ const source = fs.readFileSync(path.join(root, 'functions/api/content.js'), 'utf
   .replace(/^import .*;\n/m, '')
   .replace(/export async function/g, 'async function');
 const api = vm.runInNewContext(source + '; ({ defaults: DEFAULT, get: onRequestGet, put: onRequestPut });', {
-  URL, TextEncoder, isAdmin: async () => true,
+  URL, TextEncoder, isAdmin: async () => true, keepPrevious: async () => {},
   json: (body, status = 200) => ({ body, status })
 });
 const copy = value => JSON.parse(JSON.stringify(value));

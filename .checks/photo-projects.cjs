@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const file = path.join(__dirname, '../functions/api/content.js');
 const source = fs.readFileSync(file, 'utf8').replace(/^import .*;\n/m, '').replace(/export async function/g, 'async function');
 const api = vm.runInNewContext(source + ';({get:onRequestGet, put:onRequestPut})', {
-  URL, TextEncoder, isAdmin: async () => true, json: (data, status = 200) => ({ ...data, status }),
+  URL, TextEncoder, isAdmin: async () => true, keepPrevious: async () => {}, json: (data, status = 200) => ({ ...data, status }),
 });
 const photo = doc => doc.pages.work.sections.photography;
 // Published v46 wording, keyed by stable dates and source links rather than display order.

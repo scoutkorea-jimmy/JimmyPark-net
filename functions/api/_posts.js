@@ -1,4 +1,4 @@
-import { json, isAdmin } from './_lib.js';
+import { json, isAdmin, keepPrevious } from './_lib.js';
 
 export const POSTS_KEY = 'insights:v1';
 export async function readPosts(env) {
@@ -57,6 +57,6 @@ export async function managePosts({ request, env }) {
     if (index < 0) store.posts.push(post); else store.posts[index] = post;
   }
   store.revision = crypto.randomUUID();
-  try { await env.JP_KV.put(POSTS_KEY, JSON.stringify(store)); } catch (_) { return json({ ok: false, error: "storage_unavailable" }, 503); }
+  try { await keepPrevious(env, POSTS_KEY); await env.JP_KV.put(POSTS_KEY, JSON.stringify(store)); } catch (_) { return json({ ok: false, error: "storage_unavailable" }, 503); }
   return json({ ok: true, ...store });
 }

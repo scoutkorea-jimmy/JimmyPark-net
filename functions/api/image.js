@@ -1,4 +1,4 @@
-import { json, isAdmin, newId } from "./_lib.js";
+import { json, isAdmin, newId, keepPrevious } from "./_lib.js";
 
 // Media library backed by KV.
 //   POST   /api/image            (admin) raw bytes body → { url, id }   [X-Filename, Content-Type]
@@ -69,6 +69,8 @@ export async function onRequestDelete({ request, env }) {
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return json({ ok: false, error: "missing_id" }, 400);
   const index = (await getIndex(env)).filter((m) => m.id !== id);
+  try { await keepPrevious(env, "img:" + id, "arrayBuffer"); await keepPrevious(env, INDEX); }
+  catch (_) { return json({ ok: false, error: "storage_unavailable" }, 503); }
   await env.JP_KV.delete("img:" + id);
   await env.JP_KV.put(INDEX, JSON.stringify(index));
   return json({ ok: true });

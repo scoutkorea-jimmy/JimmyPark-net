@@ -430,6 +430,15 @@ v0.31.2–0.33.0 (2026-11-27), check-suite repair and official Scouting titles. 
   button. Tablets (600–839px) show selected-work and project cards in two columns. Hover-only frames in `.case-media--cycle`
   carry `data-src` and load on the first pointer/focus over a card on hover devices with motion allowed; touch devices never
   fetch them (was 18 frames, 1.77 MB on Home). Asset URLs use `?v=0.31.6`.
+- **Content history (v0.33.4, 2026-11-30):** before `content`, `insights:v1` or `media:index` is replaced, and before an
+  `img:<id>` is deleted, `keepPrevious` (`functions/api/_lib.js`) stores the old value as `history:<key>:<ISO time>` for
+  90 days; if that write fails the save fails (503). No route lists, reads or deletes `history:*`, so a bad or hostile
+  overwrite can be undone even from a stolen admin session. Restore from `~/Developer/jimmypark-net`:
+  `wrangler kv key list --binding JP_KV --remote --prefix history:content:` → pick a key →
+  `wrangler kv key get '<key>' --binding JP_KV --remote > old.json` → check it →
+  `wrangler kv key put content --path old.json --binding JP_KV --remote` (same for `insights:v1`; images with `img:<id>`).
+  An off-Cloudflare snapshot of the KV documents (2026-11-30) is in Google Drive folder `jimmypark.net 백업`.
+  Check: `node .checks/security.cjs`.
 - **KOTMA retired (v0.33.3, 2026-11-30, owner decision):** the `/kotma` preview, its deploy staging and middleware fallback
   are removed; `/kotma` and everything under it answer 410 `Gone` (no-store, noindex). KOTMA's Cloudflare workers, D1,
   R2, GitHub repository and local folder were deleted; the only copy is Google Drive folder `KOTMA 보관본`.

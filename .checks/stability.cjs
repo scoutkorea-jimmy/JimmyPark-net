@@ -10,7 +10,7 @@ const read = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const copy = value => JSON.parse(JSON.stringify(value));
 const strip = source => source.replace(/^import .*;\n/gm, '').replace(/\bexport /g, '');
 const json = (value, status = 200) => new Response(JSON.stringify(value), {status, headers: {'content-type':'application/json'}});
-const base = {Response, Request, Headers, URL, TextEncoder, Uint8Array, ArrayBuffer, json, isAdmin:async()=>true};
+const base = {Response, Request, Headers, URL, TextEncoder, Uint8Array, ArrayBuffer, json, isAdmin:async()=>true, keepPrevious:async()=>{}};
 const content = vm.runInNewContext(strip(read('functions/api/content.js')) + '; ({get:onRequestGet, put:onRequestPut, defaults:DEFAULT});', base);
 const results = [];
 async function check(name, run) { try { await run(); results.push({name,ok:true}); console.log('PASS:',name); } catch(error) { results.push({name,ok:false}); console.error('FAIL:',name,'—',error.message); } }

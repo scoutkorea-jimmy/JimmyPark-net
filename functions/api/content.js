@@ -1,4 +1,4 @@
-import { json, isAdmin } from "./_lib.js";
+import { json, isAdmin, keepPrevious } from "./_lib.js";
 
 // Full-site content document (KV key "content"). Public pages render their baked-in
 // static seed first (SEO / no-JS), then site.js overrides from this document. The
@@ -4642,6 +4642,6 @@ export async function onRequestPut({ request, env }) {
   if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(doc.global.contact.email)) return json({ ok: false, error: 'invalid_email' }, 400);
   doc.version = DEFAULT.version;
   doc.updatedAt = Math.max(Date.now(), (previous && previous.updatedAt || 0) + 1);
-  try { await env.JP_KV.put(KEY, JSON.stringify(doc)); } catch (_) { return json({ ok: false, error: 'storage_unavailable' }, 503); }
+  try { await keepPrevious(env, KEY); await env.JP_KV.put(KEY, JSON.stringify(doc)); } catch (_) { return json({ ok: false, error: 'storage_unavailable' }, 503); }
   return json({ ok: true, content: doc });
 }
