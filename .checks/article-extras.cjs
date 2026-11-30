@@ -28,7 +28,7 @@ const page = async slug => { const res = await view.renderInsights({ env, reques
   assert.match(series, /<a class="lnk insight-series-title" href="\/insights\/more-answers-but-is-learning-easier">More Answers<\/a>/);
   assert.match(series, /<li class="is-current" aria-current="page"><span class="insight-series-part">Part 2<\/span><span class="insight-series-title">Mistaking &lt;AI&gt;<\/span>/);
   assert.ok(!series.includes('href="/insights/mistaking-what-ai-knows-for-what-i-understand"'), 'current part is not a link');
-  assert.match(series, /Part 5<\/span><a class="lnk insight-series-title" href="\/insights\/how-shall-we-learn-and-live-with-ai">Learn and Live<\/a><span class="insight-series-note">January 1, 2099 at 9:00 AM<\/span>/);
+  assert.match(series, /Part 5<\/span><a class="lnk insight-series-title" href="\/insights\/how-shall-we-learn-and-live-with-ai">Learn and Live<\/a><span class="insight-series-note">January 1, 2099 at 9:00 AM KST<\/span>/);
   assert.ok(series.indexOf('Part 1') < series.indexOf('Part 2') && series.indexOf('Part 2') < series.indexOf('Part 5'));
   assert.ok(!part2.html.includes('Private Draft'));
   assert.match(part2.html, /a different experience of learning with AI\./);

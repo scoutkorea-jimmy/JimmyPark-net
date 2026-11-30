@@ -139,7 +139,7 @@ function seriesList(post, posts) {
   if (parts.length < 2) return '';
   const items = parts.map(p => {
     const label = '<span class="insight-series-part">' + partName(info, seriesPart(p)) + '</span>';
-    if (p.slug === post.slug) return '<li class="is-current" aria-current="page">' + label + '<span class="insight-series-title">' + escapeHTML(p.title) + '</span><span class="insight-series-note">Reading now</span></li>';
+    if (p.slug === post.slug) return '<li class="is-current" aria-current="page">' + label + '<span class="insight-series-title">' + escapeHTML(p.title) + '</span><span class="insight-series-note">' + (isScheduled(p) ? 'Coming ' + escapeHTML(displayDate(p)) : 'Reading now') + '</span></li>';
     return '<li>' + label + '<a class="lnk insight-series-title" href="/insights/' + escapeHTML(p.slug) + '">' + escapeHTML(p.title) + '</a>' + (isScheduled(p) ? '<span class="insight-series-note">' + escapeHTML(displayDate(p)) + '</span>' : '') + '</li>';
   }).join('');
   return '<nav class="insight-series" aria-labelledby="insight-series-heading"><p class="eyebrow">In this series</p><h2 id="insight-series-heading">' + escapeHTML(info.name) + '</h2><ol class="insight-series-list">' + items + '</ol></nav>';
@@ -159,7 +159,7 @@ function partName(info, part, full) {
 
 function clockLabel(clock) {
   const [h, m] = clock.split(':').map(Number);
-  return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM');
+  return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM') + ' KST';
 }
 function displayDate(post) {
   return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', year: 'numeric' })
@@ -257,7 +257,7 @@ export async function renderInsights({ env, request }, slug) {
     const part = seriesPart(post);
     const info = seriesInfo(post);
     const seriesLabel = info ? info.name + ' · ' + partName(info, part, true) : e(post.category || 'Notes');
-    content = '<article class="site-section"><div class="site-container insight-reading-layout insight-reading-layout--scheduled"><div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(publicationISO(post)) + '">' + e(displayDate(post)) + '</time></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-scheduled"><p class="eyebrow">Scheduled article</p><h2>This article will be published on ' + e(displayDate(post)) + '.</h2><p>The full text will be available here when the article goes live.</p></div></div></div></article>';
+    content = '<article class="site-section"><div class="site-container insight-reading-layout insight-reading-layout--scheduled"><div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(publicationISO(post)) + '">' + e(displayDate(post)) + '</time></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-scheduled"><p class="eyebrow">Scheduled article</p><h2>This article will be published on ' + e(displayDate(post)) + '.</h2><p>The full text will be available here when the article goes live.</p></div>' + bookCTA(post) + seriesList(post, posts) + '</div></div></article>';
   } else if (post) {
     const part = seriesPart(post);
     const info = seriesInfo(post);

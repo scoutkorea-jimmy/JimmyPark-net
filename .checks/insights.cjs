@@ -135,7 +135,15 @@ async function page(slug, query = '') { const res = await api.renderInsights({en
   assert.match(videoDetail, /<img class="insight-book-cover" src="\/assets\/img\/books\/so-youre-making-the-video\.jpg" alt="Cover of So You’re Making the Video"/);
   assert.ok(!videoDetail.includes('insight-cta insight-book'));
   assert.ok(fs.existsSync(path.join(root, 'assets/img/books/so-youre-making-the-video.jpg')));
-  saved.posts = saved.posts.filter(post => post.slug !== 'just-became-the-video-person');
+  // Scheduled episode page: KST time, book card and the series list (earlier episodes linked).
+  saved.posts.push({ ...sample('v2', 'Video 2', 'five-questions-before-you-film', '2099-12-02'), time: '12:00' });
+  const ep2 = (await page('five-questions-before-you-film')).html;
+  assert.match(ep2, /Scheduled article/);
+  assert.match(ep2, /12:00 PM KST/);
+  assert.match(ep2, /class="insight-book"/);
+  assert.match(ep2, /href="\/insights\/just-became-the-video-person"/);
+  assert.match(ep2, /Coming December 2, 2099 at 12:00 PM KST/);
+  saved.posts = saved.posts.filter(post => !['just-became-the-video-person', 'five-questions-before-you-film'].includes(post.slug));
   const learningIndex = (await page(undefined, '?series=Learning%20in%20an%20Age%20of%20Easy%20Answers')).html;
   assert.equal((learningIndex.match(/class="insight-list-item"/g) || []).length, 5);
   assert.match(learningIndex, /class="insight-chip is-selected" href="\/insights\?series=Learning%20in%20an%20Age%20of%20Easy%20Answers"/);
