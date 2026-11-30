@@ -790,6 +790,10 @@ KOTMA_BUILD=1 scripts/deploy.sh   # rebuild the KOTMA export first
   `kotma/`, runs Wrangler from inside the staging folder, then checks live status codes including `/kotma/`, `/saju`,
   HEAD on `/insights`, the feed and the blocked files. `KOTMA_OUT` / `KOTMA_ROOT` override the KOTMA location.
 - **Never `wrangler pages deploy .`**: it uploads the working folder as it is and deletes the `/kotma` static mount.
+- **Old deployments stay live** at `<hash>.jimmypark-net.pages.dev` with the same KV/D1 bindings and their own old code.
+  After any auth or API security change, delete the older deployments (`wrangler pages deployment list` shows only the 25
+  newest; delete and list again). 2026-11-30: pre-v0.30 deployments still accepted the old bearer-token login on their
+  hash hosts, bypassing admin isolation; all deployments except the current production were deleted.
 - Pages project: **`jimmypark-net`** → `jimmypark-net.pages.dev`.
 - Custom domains **jimmypark.net** + **www.jimmypark.net** are attached to this project, with
   proxied CNAME DNS records → `jimmypark-net.pages.dev`. (Note: `scoutingapp.net` lives on a
