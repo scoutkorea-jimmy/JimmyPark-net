@@ -25,10 +25,10 @@ const load = file => import('data:text/javascript;base64,' + Buffer.from(readFil
   // `_headers` attaches a weaker CSP to static files; the page policy replaces it.
   const staticPage = await call('/work', {}, async () => new Response('p', { headers: { 'content-type': 'text/html', 'Content-Security-Policy': "frame-ancestors 'self'" } }));
   assert.match(staticPage.headers.get('Content-Security-Policy'), /script-src 'self' /);
-  // KOTMA's Next.js export uses inline scripts: base directives enforced, page policy report-only.
-  const kotma = await call('/kotma/about/');
-  assert.doesNotMatch(kotma.headers.get('Content-Security-Policy'), /script-src/);
-  assert.match(kotma.headers.get('Content-Security-Policy-Report-Only'), /script-src 'self'/);
+  // KOTMA was retired: its old preview paths answer 410 without reaching the handler.
+  for (const path of ['/kotma', '/kotma/', '/kotma/about/', '/kotma/_next/x.js']) {
+    assert.equal((await call(path, {}, () => { throw new Error('retired path reached the handler: ' + path); })).status, 410, path);
+  }
   const api = await call('/api/content', {}, async () => Response.json({}));
   assert.match(api.headers.get('Content-Security-Policy'), /default-src 'none'/);
 

@@ -43,7 +43,7 @@ const CSP_PAGE = [
   "form-action 'self'",
   CSP_BASE,
 ].join("; ");
-// The KOTMA static export relies on inline Next.js scripts, so it stays report-only.
+// KOTMA was retired on 2026-11-30 (archived to Google Drive only); its old preview paths are gone.
 const isKotma = path => path === "/kotma" || path.startsWith("/kotma/");
 
 const ADMIN_ORIGIN = "https://admin.jimmypark.net";
@@ -96,13 +96,8 @@ function applySecurityHeaders(res, url) {
     return out;
   }
   // Pages: replace whatever `_headers` attached so the policy here is the one served.
-  if (isKotma(path)) {
-    out.headers.set("Content-Security-Policy", "frame-ancestors 'self'; " + CSP_BASE);
-    out.headers.set("Content-Security-Policy-Report-Only", CSP_PAGE);
-  } else {
-    out.headers.set("Content-Security-Policy", CSP_PAGE + "; frame-ancestors 'self'");
-    out.headers.delete("Content-Security-Policy-Report-Only");
-  }
+  out.headers.set("Content-Security-Policy", CSP_PAGE + "; frame-ancestors 'self'");
+  out.headers.delete("Content-Security-Policy-Report-Only");
   return out;
 }
 
@@ -157,24 +152,11 @@ async function route(context, request) {
       },
     });
   }
+  if (isKotma(path)) return new Response("Gone", { status: 410, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   if (BLOCK.some((re) => re.test(path))) {
     return new Response("Not found", { status: 404 });
   }
   const res = request === context.request ? await next() : await next(request);
-  // KOTMA is a static export mounted under this Pages project. Its unknown
-  // content routes should show KOTMA's temporary page, never this portfolio's
-  // 404 page. Leave static asset and Next.js chunk failures as real 404s.
-  if (
-    res.status === 404 &&
-    path.startsWith("/kotma/") &&
-    !path.startsWith("/kotma/_next/") &&
-    !/\.[a-z0-9]+$/i.test(path)
-  ) {
-    const fallback = await fetch(new URL("/kotma/coming-soon/", url.origin));
-    const out = new Response(fallback.body, fallback);
-    out.headers.set("Cache-Control", "no-cache");
-    return out;
-  }
   // Middleware-wrapped static responses ignore _headers, so Pages' default
   // max-age=14400 would delay deploys for hours. Force revalidation instead
   // (ETag -> 304). API routes manage their own caching.

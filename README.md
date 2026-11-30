@@ -228,21 +228,13 @@ computed foreground/background contrast is below WCAG AA. It does not write site
    `wrangler d1 execute jimmypark-traffic --remote --file=scripts/admin-session-schema.sql`.
 
 Or deploy from CLI:
-`scripts/deploy.sh   # committed main + KOTMA export; never deploy the folder directly`
+`scripts/deploy.sh   # committed main only; never deploy the folder directly`
 
-## KOTMA temporary preview
+## KOTMA preview (retired 2026-11-30)
 
-The Korean Traditional Music Association sample site is built in the separate `KOTMA` repository and temporarily served at [https://jimmypark.net/kotma/](https://jimmypark.net/kotma/). It is a static preview only; its future production deployment remains separate.
-
-Deploy the portfolio and its latest KOTMA export together without replacing Pages Functions:
-
-```sh
-./scripts/deploy-kotma-preview.sh
-```
-
-The script builds `../KOTMA/apps/web`, merges the generated files under `/kotma` in a temporary directory, and deploys that combined directory to the existing `jimmypark-net` Pages project. It never copies generated KOTMA output into either Git repository.
-
-Unknown KOTMA content paths are served with KOTMA's `/kotma/coming-soon/` temporary page by Pages middleware. Missing KOTMA static assets and Next.js chunks stay HTTP 404 so real loading errors remain visible.
+The Korean Traditional Music Association sample site was previewed at `/kotma/`. The owner retired it on 2026-11-30: the
+source, database and attachments are archived only in Google Drive (folder `KOTMA 보관본`), every other copy was deleted,
+and `/kotma` and everything under it now answer HTTP 410.
 
 ## SETUKOR connection (2026-09-16)
 `/setukor` and `/setukor/` redirect (302) to `https://setukor-learning.jimmy-park.chatgpt.site/`, preserving the query string. Handled in `functions/_middleware.js`.

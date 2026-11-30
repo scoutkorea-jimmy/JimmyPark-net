@@ -1,7 +1,7 @@
 # Always revalidate so deploys apply immediately (ETag → 304 when unchanged).
 # functions/_middleware.js sets the same security headers and is authoritative
 # whenever it wraps a response. Keep both in sync. The CSP below is only the
-# fallback (it is safe for /kotma); the middleware replaces it with the full page policy.
+# fallback; the middleware replaces it with the full page policy.
 /*
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff

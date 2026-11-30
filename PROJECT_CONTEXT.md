@@ -5,7 +5,7 @@ Owner approved: move the checkout to `~/Developer/jimmypark-net`, keep Desktop w
 closing invitation, copy link, RSS, HEAD parity, sitemap dates and the Contact `What to expect` block. Details: CLAUDE.md
 Golden rules, v0.29.0. Not yet merged to main or deployed when this note was written. After deployment, open the browser
 console on each public page, Admin, `/saju` and `/kotma` and review Content-Security-Policy-Report-Only violations before
-enforcing that policy. (Done 2026-11-30, v0.33.2: enforced on portfolio pages; `/kotma` stays report-only.) Checks added: `.checks/security.cjs`, `.checks/article-extras.cjs`. Pre-existing failures unchanged:
+enforcing that policy. (Done 2026-11-30, v0.33.2: enforced on portfolio pages; `/kotma` was retired later that day, v0.33.3.) Checks added: `.checks/security.cjs`, `.checks/article-extras.cjs`. Pre-existing failures unchanged:
 `.checks/design.py`, `.checks/og-images.cjs` (Scouting timeline drift) and `.checks/content.cjs`.
 Owner decisions 2026-11-12: copy approved; KOTMA deploys together from its existing export; Home copy is the positioning
 reference; Contact form delivers by email to hello@jimmypark.net (Resend, `/api/enquiry`, hidden until `RESEND_API_KEY` is set).
@@ -152,7 +152,7 @@ Global & Scouting should describe verifiable history, not personal claims: lead 
 
 Scouting role names and Korean terminology follow `Claude_Memories/reference/scout-terminology-ko.md`; the owner-maintained roles record is `Claude_Memories/core/소속과-직함-2026.md`. Button QA uses `.checks/button-contrast.mjs`, which inspects all public portfolio routes at 1440px and 390px in headless Chrome, enforces visible 40px controls and verifies non-transparent button foreground/background contrast.
 
-The separately built KOTMA static preview is temporarily mounted at `/kotma/`; `scripts/deploy-kotma-preview.sh` stages the portfolio plus the KOTMA export outside both repositories before deploying to the existing Pages project. Unknown KOTMA content routes use its temporary page through middleware; missing KOTMA assets remain real 404s. No generated KOTMA files are committed here. Read `README.md`, `CLAUDE.md`, `functions/api/_posts.js`, and `scripts/deploy-kotma-preview.sh` when resuming.
+The KOTMA preview once mounted at `/kotma/` was retired on 2026-11-30 (archive only in Google Drive; `/kotma` answers 410). Read `README.md`, `CLAUDE.md` and `functions/api/_posts.js` when resuming.
 
 ## Communications homepage release 2026-10-20
 

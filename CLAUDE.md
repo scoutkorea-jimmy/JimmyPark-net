@@ -430,6 +430,9 @@ v0.31.2–0.33.0 (2026-11-27), check-suite repair and official Scouting titles. 
   button. Tablets (600–839px) show selected-work and project cards in two columns. Hover-only frames in `.case-media--cycle`
   carry `data-src` and load on the first pointer/focus over a card on hover devices with motion allowed; touch devices never
   fetch them (was 18 frames, 1.77 MB on Home). Asset URLs use `?v=0.31.6`.
+- **KOTMA retired (v0.33.3, 2026-11-30, owner decision):** the `/kotma` preview, its deploy staging and middleware fallback
+  are removed; `/kotma` and everything under it answer 410 `Gone` (no-store, noindex). KOTMA's Cloudflare workers, D1,
+  R2, GitHub repository and local folder were deleted; the only copy is Google Drive folder `KOTMA 보관본`.
 - **Security review fixes (v0.33.2, 2026-11-30, owner approved all fixes):** full CSP enforced on portfolio pages (allows
   Cloudflare Web Analytics and the Pretendard CDN; verified in a browser with no violations); `clientIp` trusts only
   `CF-Connecting-IP` and groups IPv6 by /64 for the login, enquiry and saju limits; `/api/enquiry` POST requires this site's
@@ -479,13 +482,13 @@ v0.29.0 (2026-11-12), owner-approved operations, security and article release. S
 - **Checkout location:** work in `~/Developer/jimmypark-net`. The old `~/Desktop/VS_Code/JimmyPark-net` folder is iCloud-synced
   (files and Git objects were evicted there) and is kept only as an archive. Its uncommitted work (saju rework, `wiki/`,
   shared-core, agent guide) is the local-only branch `wip/local-desktop-20261112`; it is not on GitHub and must not be deployed.
-- **Deploy only with `scripts/deploy.sh`** (see Deploy). It publishes committed `origin/main` plus the KOTMA export and refuses a
-  dirty tree, another branch, a cloud-synced checkout or a missing KOTMA export. Never run `wrangler pages deploy .` by hand.
+- **Deploy only with `scripts/deploy.sh`** (see Deploy). It publishes committed `origin/main` and refuses a
+  dirty tree, another branch or a cloud-synced checkout. Never run `wrangler pages deploy .` by hand.
 - **Security:** middleware blocks `.env*`, `scripts/`, `VERSION`, `design/`, `.impeccable/` and sets HSTS and Permissions-Policy.
   The admin origin enforces its own CSP and denies framing. The seven editor previews allow the admin origin
   as a frame ancestor on the canonical public host with `?preview=1`. Since v0.33.2 public pages enforce the full page CSP
-  (`CSP_PAGE` in the middleware, replacing the `_headers` fallback); `/kotma/*` keeps the baseline enforced and the page policy
-  report-only because its Next.js export uses inline scripts. Login rate limiting fails closed (503 `storage_unavailable`). CORS headers are
+  (`CSP_PAGE` in the middleware, replacing the `_headers` fallback). `/kotma` and everything under it answer 410 since the
+  KOTMA preview was retired (v0.33.3, 2026-11-30; archive only in Google Drive folder `KOTMA 보관본`). Login rate limiting fails closed (503 `storage_unavailable`). CORS headers are
   removed from `/api/*` only. HEAD requests to non-API routes return the GET status and headers with no body.
   Check: `node .checks/security.cjs`.
 - **Articles:** a published article in a series shows `In this series` (every part in order, current part marked, scheduled parts
@@ -782,14 +785,13 @@ Routing: files under `functions/` map to paths; a leading `_` excludes a file fr
 ## Deploy
 ```bash
 # From ~/Developer/jimmypark-net, on a clean main that matches origin/main:
-scripts/deploy.sh                 # committed main + existing KOTMA export, then live checks
+scripts/deploy.sh                 # committed main, then live checks
 DRY_RUN=1 scripts/deploy.sh       # build the staging folder only
-KOTMA_BUILD=1 scripts/deploy.sh   # rebuild the KOTMA export first
 ```
-- The script stages `git archive HEAD` (committed files only), removes development-only files, copies the KOTMA export to
-  `kotma/`, runs Wrangler from inside the staging folder, then checks live status codes including `/kotma/`, `/saju`,
-  HEAD on `/insights`, the feed and the blocked files. `KOTMA_OUT` / `KOTMA_ROOT` override the KOTMA location.
-- **Never `wrangler pages deploy .`**: it uploads the working folder as it is and deletes the `/kotma` static mount.
+- The script stages `git archive HEAD` (committed files only), removes development-only files, runs Wrangler from inside the
+  staging folder, then checks live status codes including `/saju`, HEAD on `/insights`, the feed, the blocked files and
+  410 on the retired `/kotma/`.
+- **Never `wrangler pages deploy .`**: it uploads the working folder as it is, including unfinished work.
 - **Old deployments stay live** at `<hash>.jimmypark-net.pages.dev` with the same KV/D1 bindings and their own old code.
   After any auth or API security change, delete the older deployments (`wrangler pages deployment list` shows only the 25
   newest; delete and list again). 2026-11-30: pre-v0.30 deployments still accepted the old bearer-token login on their

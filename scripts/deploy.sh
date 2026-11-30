@@ -3,22 +3,17 @@ set -euo pipefail
 
 # The one way to deploy jimmypark.net.
 #
-# It publishes the committed state of `main`, never the working folder, and it
-# always carries the KOTMA static export under /kotma. A plain
+# It publishes the committed state of `main`, never the working folder. A plain
 # `wrangler pages deploy .` uploads whatever happens to be in the folder
-# (unfinished work, files a sync client removed) and deletes /kotma.
+# (unfinished work, files a sync client removed).
 #
-#   scripts/deploy.sh              deploy origin/main + KOTMA export
+#   scripts/deploy.sh              deploy origin/main
 #   DRY_RUN=1 scripts/deploy.sh    build the staging folder and stop
-#   KOTMA_BUILD=1 scripts/deploy.sh   rebuild the KOTMA export first
 #
-# KOTMA_OUT   existing KOTMA export (default: $KOTMA_ROOT/apps/web/out)
-# KOTMA_ROOT  KOTMA checkout     (default: ~/Desktop/VS_Code/KOTMA)
+# The KOTMA preview that used to be mounted under /kotma was retired on 2026-11-30.
 
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
-KOTMA_ROOT="${KOTMA_ROOT:-$HOME/Desktop/VS_Code/KOTMA}"
-KOTMA_OUT="${KOTMA_OUT:-$KOTMA_ROOT/apps/web/out}"
 STAGING_DIR="$(mktemp -d "${TMPDIR:-/tmp}/jimmypark-net-release.XXXXXX")"
 fail() { echo "deploy stopped: $*" >&2; exit 1; }
 
@@ -40,22 +35,10 @@ rm -rf "$STAGING_DIR/.checks" "$STAGING_DIR/.impeccable" "$STAGING_DIR/design" "
        "$STAGING_DIR/.env.example" "$STAGING_DIR/.gitignore" "$STAGING_DIR/VERSION"
 find "$STAGING_DIR" -maxdepth 1 -name '*.md' -delete
 
-if [[ "${KOTMA_BUILD:-0}" == "1" ]]; then
-  [[ -f "$KOTMA_ROOT/apps/web/package.json" ]] || fail "KOTMA project not found at $KOTMA_ROOT."
-  npm --prefix "$KOTMA_ROOT/apps/web" run build
-fi
-[[ -f "$KOTMA_OUT/index.html" ]] || fail "KOTMA export not found at $KOTMA_OUT. Deploying without it would delete /kotma. Set KOTMA_OUT or run with KOTMA_BUILD=1."
-mkdir -p "$STAGING_DIR/kotma"
-# A cloud-synced KOTMA folder can hold conflict copies such as "page 2.html". They are
-# never part of the export, so they are left out; any unreadable file stops the deploy.
-rsync -a --delete --exclude '.DS_Store' --exclude '* [2-9].*' "$KOTMA_OUT/" "$STAGING_DIR/kotma/" \
-  || fail "the KOTMA export could not be read completely (is it still downloading from iCloud?). Nothing was deployed."
-[[ -z "$(find "$STAGING_DIR/kotma" -type f -size 0 -name '*.html' -print -quit)" ]] || fail "the KOTMA export contains empty pages."
-
-for required in index.html insights.html admin.html _headers wrangler.toml functions/_middleware.js functions/api/login.js functions/api/logout.js kotma/index.html assets/site.css; do
+for required in index.html insights.html admin.html _headers wrangler.toml functions/_middleware.js functions/api/login.js functions/api/logout.js assets/site.css; do
   [[ -s "$STAGING_DIR/$required" ]] || fail "staging is missing $required."
 done
-echo "Staged $(git rev-parse --short HEAD) (v$(cat VERSION)) + KOTMA export at $STAGING_DIR"
+echo "Staged $(git rev-parse --short HEAD) (v$(cat VERSION)) at $STAGING_DIR"
 
 if [[ "${DRY_RUN:-0}" == "1" ]]; then
   echo "DRY_RUN=1: nothing was deployed."
@@ -90,7 +73,7 @@ check "/insights"        200 https://jimmypark.net/insights
 check "/insights (HEAD)" 200 -I https://jimmypark.net/insights
 check "/insights/feed.xml" 200 https://jimmypark.net/insights/feed.xml
 check "/sitemap.xml"     200 https://jimmypark.net/sitemap.xml
-check "/kotma/"          200 https://jimmypark.net/kotma/
+check "/kotma/ (retired)" 410 https://jimmypark.net/kotma/
 check "/saju"            200 https://jimmypark.net/saju
 check "/api/enquiry"     200 https://jimmypark.net/api/enquiry
 check "/api/posts"       401 https://jimmypark.net/api/posts
