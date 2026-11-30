@@ -627,7 +627,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .insight-book-cover { display: block; width: 100%; height: auto; aspect-ratio: 423 / 600; border-radius: var(--md-shape-xs); box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .insight-book h2 { margin: var(--space-8) 0; font-size: var(--md-title-large); }
 .insight-book p:not(.eyebrow) { margin: 0 0 var(--space-16); color: var(--md-on-surface-variant); }
-@media (max-width: 599px) { .insight-book { grid-template-columns: 88px 1fr; gap: var(--space-16); padding: var(--space-16); align-items: start; } }
+@media (max-width: 599px) { .insight-book { grid-template-columns: 72px 1fr; gap: var(--space-16); padding: var(--space-16); align-items: start; } .insight-book .btn { white-space: nowrap; padding-inline: var(--space-16); } }
 .insight-tags { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-32); }
 .insight-tags .tag { color: var(--md-on-surface-variant); background: var(--md-surface-container); }
 .insight-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-top: var(--space-32); padding-top: var(--space-24); border-top: 1px solid var(--md-outline-variant); }
