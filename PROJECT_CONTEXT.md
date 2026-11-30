@@ -42,6 +42,9 @@ v0.33.8: the book block is its own outlined card (`.insight-book`, not `.insight
 v0.33.11: posts accept an optional `time` ("HH:MM", KST; blank = 09:00) used by `publicationTime`/`publicationISO`
 for scheduling, RSS, datetime attributes and the "at 12:00 PM" label; Admin has a "Publish time" field. Ep.02
 `five-questions-before-you-film` (cover `first-time-video-2.jpg`) is scheduled for 2026-12-02 12:00 KST.
+v0.33.12: article times read "… at 12:00 PM KST"; scheduled article pages also show the book card and the
+"In this series" list (the scheduled item is marked "Coming <date>"), so early visitors can read earlier episodes.
+`.checks/article-extras.cjs` now expects the series list on scheduled pages (sharing remains live-only).
 
 2026-10-04: five English essays, `Learning in an Age of Easy Answers`, are stored in
 remote `insights:v1`, scheduled for 16, 18, 20, 22 and 24 October 2026 at 09:00 KST.

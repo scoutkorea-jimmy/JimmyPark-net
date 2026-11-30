@@ -44,7 +44,8 @@ const page = async slug => { const res = await view.renderInsights({ env, reques
   assert.match(alone.html, /a different experience of this topic\./);
   // Scheduled pages keep their body, share controls and series list withheld.
   const scheduled = await page('how-shall-we-learn-and-live-with-ai');
-  assert.ok(!scheduled.html.includes('class="insight-series"') && !scheduled.html.includes('data-copy='));
+  // Since v0.33.12 scheduled pages show the series list (owner request); sharing stays live-only.
+  assert.ok(scheduled.html.includes('class="insight-series"') && !scheduled.html.includes('data-copy='));
   assert.match((await page()).html, /href="\/insights\/feed.xml" type="application\/rss\+xml">Follow by RSS/);
 
   const rss = await feed.onRequestGet({ env });
