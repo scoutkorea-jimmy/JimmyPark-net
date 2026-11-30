@@ -119,6 +119,9 @@ async function page(slug, query = '') { const res = await api.renderInsights({en
   assert.match(videoIndex, /First Time on Video · Ep\.01/);
   assert.match(videoIndex, /Read Ep\.01/);
   assert.ok(!videoIndex.includes('First Time on Video · Part'));
+  const videoDetail = (await page('just-became-the-video-person')).html;
+  assert.match(videoDetail, /<a class="btn btn-primary site-button" href="https:\/\/www\.amazon\.com\/dp\/B0H5WBY79G" target="_blank" rel="noopener noreferrer">Get the book on Amazon/);
+  assert.ok(!(await page(learning[0])).html.includes('insight-book'));
   saved.posts = saved.posts.filter(post => post.slug !== 'just-became-the-video-person');
   const learningIndex = (await page(undefined, '?series=Learning%20in%20an%20Age%20of%20Easy%20Answers')).html;
   assert.equal((learningIndex.match(/class="insight-list-item"/g) || []).length, 5);

@@ -75,6 +75,19 @@ const SERIES = {
   // Open-ended series numbered by episode (Ep.01, Ep.02 …) instead of "Part N of M".
   'just-became-the-video-person': { name: 'First Time on Video', part: 1, episodes: true },
 };
+// Book behind a series: shown as a buy button at the end of each published article in it.
+const SERIES_BOOKS = {
+  'First Time on Video': {
+    title: 'So You’re Making the Video',
+    subtitle: 'A First-Timer’s Field Guide to Phone Video for Youth Programs, After-School Clubs, and Small Nonprofits',
+    url: 'https://www.amazon.com/dp/B0H5WBY79G',
+  },
+};
+function bookCTA(post) {
+  const book = SERIES_BOOKS[seriesInfo(post)?.name];
+  if (!book) return '';
+  return '<aside class="insight-cta insight-book"><p class="eyebrow">The book behind this series</p><h2>' + escapeHTML(book.title) + '</h2><p>' + escapeHTML(book.subtitle) + '. Kindle and paperback on Amazon.</p><a class="btn btn-primary site-button" href="' + escapeHTML(book.url) + '" target="_blank" rel="noopener noreferrer">Get the book on Amazon<span class="msym" aria-hidden="true">open_in_new</span></a></aside>';
+}
 const PAGE_SIZE = 5;
 const DEFAULT_IMAGE = 'https://jimmypark.net/assets/img/og/articles.png?v=0.22.1';
 
@@ -239,7 +252,7 @@ export async function renderInsights({ env, request }, slug) {
     const part = seriesPart(post);
     const info = seriesInfo(post);
     const seriesLabel = info ? info.name + ' · ' + partName(info, part, true) : e(post.category || 'Notes');
-    content = '<article class="site-section"><div class="site-container insight-reading-layout">' + articleToc(post.body) + '<div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(post.date + 'T09:00:00+09:00') + '">' + e(displayDate(post)) + '</time><a class="lnk" rel="author" href="/#snapshot">By Jimmy Park</a></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-body">' + articleBody(post.body) + '</div>' + (post.hashtags ? '<div class="insight-tags" aria-label="Tags">' + hashtags(post.hashtags) + '</div>' : '') + shareLinks(url, post.title) + seriesList(post, posts) + '<aside class="insight-cta"><p class="eyebrow">Keep the conversation going</p><h2>What do you think?</h2><p>Share your perspective, questions, or a different experience of ' + e(responseTopic(post)) + '.</p><a class="btn btn-primary site-button" href="/contact?subject=Article%20response">Share your thoughts<span class="msym" aria-hidden="true">arrow_forward</span></a> <a class="btn btn-ghost site-button" href="/contact?subject=Lecture">Invite me to speak on this</a></aside></div></div></article>';
+    content = '<article class="site-section"><div class="site-container insight-reading-layout">' + articleToc(post.body) + '<div class="insight-reading"><a class="btn btn-secondary site-button insight-back-button" href="/insights"><span class="msym" aria-hidden="true">arrow_back</span>View all articles</a><div class="insight-meta"><span class="eyebrow">' + e(seriesLabel) + '</span><time datetime="' + e(post.date + 'T09:00:00+09:00') + '">' + e(displayDate(post)) + '</time><a class="lnk" rel="author" href="/#snapshot">By Jimmy Park</a></div><h1 class="heading page-heading">' + e(post.title) + '</h1>' + (post.summary ? '<p class="hero-lead">' + e(post.summary) + '</p>' : '') + articleCover(post) + '<div class="insight-body">' + articleBody(post.body) + '</div>' + bookCTA(post) + (post.hashtags ? '<div class="insight-tags" aria-label="Tags">' + hashtags(post.hashtags) + '</div>' : '') + shareLinks(url, post.title) + seriesList(post, posts) + '<aside class="insight-cta"><p class="eyebrow">Keep the conversation going</p><h2>What do you think?</h2><p>Share your perspective, questions, or a different experience of ' + e(responseTopic(post)) + '.</p><a class="btn btn-primary site-button" href="/contact?subject=Article%20response">Share your thoughts<span class="msym" aria-hidden="true">arrow_forward</span></a> <a class="btn btn-ghost site-button" href="/contact?subject=Lecture">Invite me to speak on this</a></aside></div></div></article>';
   } else {
     const matchesSeries = p => !seriesFilter || seriesInfo(p)?.name === seriesFilter;
     const orderedLive = livePosts.filter(matchesSeries).sort((a, b) => {
