@@ -2,7 +2,7 @@
 // POST: 방문 1회 기록(같은 IP는 KST 기준 하루 1회만, IP는 SHA-256 해시로만 저장)
 // GET : 집계만 반환. 생년월일 등 사주 입력값은 절대 다루지 않는다.
 // KV: sjv:d:<YYYY-MM-DD>(일별, 영구 보관) · sjv:total(누적) · sjv:ip:<date>:<hash>(중복 방지, 12h TTL)
-import { json } from './_lib.js';
+import { json, clientIp, sameSitePost } from './_lib.js';
 
 function kstDay() {
   const t = new Date(Date.now() + 9 * 3600 * 1000); // KST = UTC+9
@@ -24,9 +24,9 @@ export async function onRequest({ request, env }) {
   const tKey = 'sjv:total';
   let [today, total] = (await Promise.all([kv.get(dKey), kv.get(tKey)])).map((v) => parseInt(v, 10) || 0);
 
-  if (request.method === 'POST') {
-    const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
-    const seenKey = 'sjv:ip:' + day + ':' + (await ipHash(ip));
+  // Only this site's own pages record a visit; other POSTs read the counts and write nothing.
+  if (request.method === 'POST' && sameSitePost(request)) {
+    const seenKey = 'sjv:ip:' + day + ':' + (await ipHash(clientIp(request)));
     if (!(await kv.get(seenKey))) {
       today += 1;
       total += 1;

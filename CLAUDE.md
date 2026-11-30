@@ -430,6 +430,11 @@ v0.31.2–0.33.0 (2026-11-27), check-suite repair and official Scouting titles. 
   button. Tablets (600–839px) show selected-work and project cards in two columns. Hover-only frames in `.case-media--cycle`
   carry `data-src` and load on the first pointer/focus over a card on hover devices with motion allowed; touch devices never
   fetch them (was 18 frames, 1.77 MB on Home). Asset URLs use `?v=0.31.6`.
+- **Security review fixes (v0.33.2, 2026-11-30, owner approved all fixes):** full CSP enforced on portfolio pages (allows
+  Cloudflare Web Analytics and the Pretendard CDN; verified in a browser with no violations); `clientIp` trusts only
+  `CF-Connecting-IP` and groups IPv6 by /64 for the login, enquiry and saju limits; `/api/enquiry` POST requires this site's
+  Origin (403 otherwise); `/api/saju-visit` records only same-origin POSTs; the saju retry link re-encodes the query.
+  Check: `node .checks/security.cjs`, `node .checks/enquiry.cjs`. `saju.js?v=0.4.58`.
 - **Contact buttons open mail (v0.33.1, owner request 2026-11-27):** with JS, any click on a `/contact?subject=<topic>` link
   opens the visitor's mail app (`mailto:` with the topic subject and a short brief; `MAIL_TOPICS` in site.js; on /insights/*
   the body starts with the article URL). The href stays `/contact?subject=…` as the no-JS fallback; plain `/contact` links
@@ -478,8 +483,9 @@ v0.29.0 (2026-11-12), owner-approved operations, security and article release. S
   dirty tree, another branch, a cloud-synced checkout or a missing KOTMA export. Never run `wrangler pages deploy .` by hand.
 - **Security:** middleware blocks `.env*`, `scripts/`, `VERSION`, `design/`, `.impeccable/` and sets HSTS and Permissions-Policy.
   The admin origin enforces its own CSP and denies framing. The seven editor previews allow the admin origin
-  as a frame ancestor on the canonical public host with `?preview=1`. Public pages enforce the baseline CSP
-  and use report-only directives for scripts and styles. Login rate limiting fails closed (503 `storage_unavailable`). CORS headers are
+  as a frame ancestor on the canonical public host with `?preview=1`. Since v0.33.2 public pages enforce the full page CSP
+  (`CSP_PAGE` in the middleware, replacing the `_headers` fallback); `/kotma/*` keeps the baseline enforced and the page policy
+  report-only because its Next.js export uses inline scripts. Login rate limiting fails closed (503 `storage_unavailable`). CORS headers are
   removed from `/api/*` only. HEAD requests to non-API routes return the GET status and headers with no body.
   Check: `node .checks/security.cjs`.
 - **Articles:** a published article in a series shows `In this series` (every part in order, current part marked, scheduled parts

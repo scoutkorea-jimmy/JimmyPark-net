@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
   const calls = []; let providerOk = true;
   globalThis.fetch = async (url, init) => { calls.push({ url, init, body: JSON.parse(init.body) }); return new Response('{}', { status: providerOk ? 200 : 500 }); };
   const good = { name: 'Dana Lee', email: 'dana@example.org', organization: 'Example NGO', message: 'We need a short film for our campaign.', website: '' };
-  const post = (data, e = env, ip = '198.51.100.7') => api.onRequestPost({ env: e, request: new Request('https://jimmypark.net/api/enquiry', { method: 'POST', body: typeof data === 'string' ? data : JSON.stringify(data), headers: { 'CF-Connecting-IP': ip } }) });
+  const post = (data, e = env, ip = '198.51.100.7') => api.onRequestPost({ env: e, request: new Request('https://jimmypark.net/api/enquiry', { method: 'POST', body: typeof data === 'string' ? data : JSON.stringify(data), headers: { 'CF-Connecting-IP': ip, Origin: 'https://jimmypark.net' } }) });
   const code = async (...a) => { const r = await post(...a); return [r.status, (await r.json()).error]; };
 
   assert.equal((await (await api.onRequestGet({ env: {} })).json()).enabled, false);

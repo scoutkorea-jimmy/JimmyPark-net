@@ -7,8 +7,23 @@ export function json(data, status = 200) {
   });
 }
 
+// Rate-limit key for the visitor. Only Cloudflare's own header is trusted
+// (X-Forwarded-For is client-controlled). An IPv6 client usually owns a whole
+// /64, so its first four groups are one source; otherwise rotating addresses
+// inside that prefix would reset every per-address limit.
 export function clientIp(request) {
-  return request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "0.0.0.0";
+  const ip = (request.headers.get("CF-Connecting-IP") || "").trim().toLowerCase();
+  if (!ip.includes(":")) return ip || "unidentified";
+  const [head, tail = ""] = ip.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = ip.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return groups.slice(0, 4).map(g => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64";
+}
+
+// Browser POSTs from this site carry an Origin equal to the request origin.
+export function sameSitePost(request) {
+  return request.headers.get("Origin") === new URL(request.url).origin;
 }
 
 export function newId() {

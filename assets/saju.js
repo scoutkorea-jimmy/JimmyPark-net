@@ -773,7 +773,7 @@
         '<div class="sj-strong-badge" style="background:#f2f0f7; color:var(--muted); font-size:26px;">五行</div>' +
         '<div><div class="sj-strong-tag" style="color:var(--muted);">나의 오행 구성 분석</div>' +
         '<p class="sj-strong-msg">' + ovShape + ' ' + ovRel + '<br><br>' + ovLow + '</p></div></div>' +
-        '<a class="sj-retry" style="margin-top:12px;" href="/saju-detail' + window.location.search + '">' +
+        '<a class="sj-retry" style="margin-top:12px;" href="/saju-detail?' + new URLSearchParams(window.location.search) + '">' +
         '<span class="msym" aria-hidden="true" style="font-size:19px;">search_insights</span> 좀 더 자세히 분석 보기</a>';
 
       // 나의 중심 — 일간 딥다이브 (풍성한 기운과 부족 캐릭터 사이, 사용자 지시 위치)

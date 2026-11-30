@@ -5,7 +5,7 @@ Owner approved: move the checkout to `~/Developer/jimmypark-net`, keep Desktop w
 closing invitation, copy link, RSS, HEAD parity, sitemap dates and the Contact `What to expect` block. Details: CLAUDE.md
 Golden rules, v0.29.0. Not yet merged to main or deployed when this note was written. After deployment, open the browser
 console on each public page, Admin, `/saju` and `/kotma` and review Content-Security-Policy-Report-Only violations before
-enforcing that policy. Checks added: `.checks/security.cjs`, `.checks/article-extras.cjs`. Pre-existing failures unchanged:
+enforcing that policy. (Done 2026-11-30, v0.33.2: enforced on portfolio pages; `/kotma` stays report-only.) Checks added: `.checks/security.cjs`, `.checks/article-extras.cjs`. Pre-existing failures unchanged:
 `.checks/design.py`, `.checks/og-images.cjs` (Scouting timeline drift) and `.checks/content.cjs`.
 Owner decisions 2026-11-12: copy approved; KOTMA deploys together from its existing export; Home copy is the positioning
 reference; Contact form delivers by email to hello@jimmypark.net (Resend, `/api/enquiry`, hidden until `RESEND_API_KEY` is set).

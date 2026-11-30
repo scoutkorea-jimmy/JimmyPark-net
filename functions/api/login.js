@@ -1,4 +1,4 @@
-import { json, sameOriginAdminRequest, matchingTotpStep, newSessionId, adminDigest, adminCookie, SESSION_SECONDS, IDLE_SECONDS } from "./_lib.js";
+import { json, clientIp, sameOriginAdminRequest, matchingTotpStep, newSessionId, adminDigest, adminCookie, SESSION_SECONDS, IDLE_SECONDS } from "./_lib.js";
 
 const LOGIN_ATTEMPTS = 10;
 const WINDOW_SECONDS = 600;
@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const source = request.headers.get('CF-Connecting-IP') || 'unidentified';
+    const source = clientIp(request);
     const sourceHash = await adminDigest(env.TOTP_SECRET, 'admin-login-source', source);
     if (!await reserveLoginAttempt(db, sourceHash)) return json({ ok: false, error: "rate_limited" }, 429);
     let body;

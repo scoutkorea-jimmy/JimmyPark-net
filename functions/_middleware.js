@@ -26,20 +26,25 @@ const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
-// Enforced: directives that cannot break existing pages.
-const CSP_ENFORCED = "frame-ancestors 'self'; base-uri 'self'; object-src 'none'";
-// Report-only until the browser console shows no violations on every public
-// page, Admin, /saju and /kotma after a deployment. Then move it to CSP_ENFORCED.
-const CSP_REPORT_ONLY = [
+// Directives every response can carry without breaking a page.
+const CSP_BASE = "base-uri 'self'; object-src 'none'";
+// Enforced on portfolio pages since v0.33.2 (2026-11-30): every public page,
+// /saju and the Admin preview showed no violations in a browser run. Cloudflare
+// Web Analytics injects its beacon (static.cloudflareinsights.com) and reports to
+// cloudflareinsights.com; /work loads Pretendard from cdn.jsdelivr.net.
+const CSP_PAGE = [
   "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "script-src 'self' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
+  "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com/embeddedfolderview",
   "form-action 'self'",
+  CSP_BASE,
 ].join("; ");
+// The KOTMA static export relies on inline Next.js scripts, so it stays report-only.
+const isKotma = path => path === "/kotma" || path.startsWith("/kotma/");
 
 const ADMIN_ORIGIN = "https://admin.jimmypark.net";
 const PUBLIC_ORIGIN = "https://jimmypark.net";
@@ -80,15 +85,23 @@ function applySecurityHeaders(res, url) {
   }
   if (url.origin === PUBLIC_ORIGIN && PREVIEW_PATHS.has(path) && url.searchParams.get("preview") === "1") {
     out.headers.delete("X-Frame-Options");
-    out.headers.set("Content-Security-Policy", "frame-ancestors 'self' " + ADMIN_ORIGIN + "; base-uri 'self'; object-src 'none'");
-    out.headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
+    out.headers.set("Content-Security-Policy", CSP_PAGE + "; frame-ancestors 'self' " + ADMIN_ORIGIN);
+    out.headers.delete("Content-Security-Policy-Report-Only");
     out.headers.set("Cache-Control", "no-store");
     return out;
   }
-  // Keep a stricter per-route policy (image serving sets default-src 'none').
-  if (!out.headers.has("Content-Security-Policy")) {
-    out.headers.set("Content-Security-Policy", CSP_ENFORCED);
-    out.headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
+  if (path.startsWith("/api/")) {
+    // Keep a stricter per-route policy (image serving sets default-src 'none').
+    if (!out.headers.has("Content-Security-Policy")) out.headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; " + CSP_BASE);
+    return out;
+  }
+  // Pages: replace whatever `_headers` attached so the policy here is the one served.
+  if (isKotma(path)) {
+    out.headers.set("Content-Security-Policy", "frame-ancestors 'self'; " + CSP_BASE);
+    out.headers.set("Content-Security-Policy-Report-Only", CSP_PAGE);
+  } else {
+    out.headers.set("Content-Security-Policy", CSP_PAGE + "; frame-ancestors 'self'");
+    out.headers.delete("Content-Security-Policy-Report-Only");
   }
   return out;
 }

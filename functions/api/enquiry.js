@@ -1,4 +1,4 @@
-import { json, clientIp } from "./_lib.js";
+import { json, clientIp, sameSitePost } from "./_lib.js";
 
 // Contact form → one email to the owner through Resend (https://resend.com).
 //   GET  /api/enquiry → { ok, enabled }   the page shows the form only when enabled
@@ -29,6 +29,7 @@ export async function onRequestGet({ env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (!sameSitePost(request)) return json({ ok: false, error: "invalid_origin" }, 403);
   if (!env.RESEND_API_KEY || !env.JP_KV) return json({ ok: false, error: "not_configured" }, 503);
   const raw = await request.text();
   if (raw.length > 12000) return json({ ok: false, error: "too_large" }, 413);
