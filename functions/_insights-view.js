@@ -75,6 +75,15 @@ const SERIES = {
   // Open-ended series numbered by episode (Ep.01, Ep.02 …) instead of "Part N of M".
   'just-became-the-video-person': { name: 'First Time on Video', part: 1, episodes: true },
   'five-questions-before-you-film': { name: 'First Time on Video', part: 2, episodes: true },
+  'vague-video-request-questions': { name: 'First Time on Video', part: 3, episodes: true },
+  'shots-you-need-in-20-minutes': { name: 'First Time on Video', part: 4, episodes: true },
+  'when-someone-says-dont-film-me': { name: 'First Time on Video', part: 5, episodes: true },
+  'looked-fine-until-playback': { name: 'First Time on Video', part: 6, episodes: true },
+  'phone-video-audio-clear-voice': { name: 'First Time on Video', part: 7, episodes: true },
+  'how-to-edit-your-first-video': { name: 'First Time on Video', part: 8, episodes: true },
+  'ai-for-nonprofit-video-one-small-job': { name: 'First Time on Video', part: 9, episodes: true },
+  'before-you-hit-post-last-checks': { name: 'First Time on Video', part: 10, episodes: true },
+  'measure-nonprofit-video-success': { name: 'First Time on Video', part: 11, episodes: true },
 };
 // Book behind a series: shown as a buy button at the end of each published article in it.
 const SERIES_BOOKS = {
