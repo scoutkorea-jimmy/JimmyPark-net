@@ -1,5 +1,11 @@
 # Design System — JimmyPark.net
 
+## Home books (v0.33.14)
+
+Outlined cards like the article book card: cover (96px, 80px under 600px) beside title, one-line
+subtitle, format line and an external `card-link`. Three columns from 1100px, one column below.
+The list is static HTML in `index.html`.
+
 ## Press photography (v0.30.0)
 
 Use text-only rows for photography credits. Show the assignment dates, project name and Jimmy's

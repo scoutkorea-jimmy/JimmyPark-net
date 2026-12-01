@@ -1236,3 +1236,14 @@ body.portfolio[data-page="home"] .body-copy {
 @media (max-width: 599px) { .portfolio .offer-grid { grid-template-columns: minmax(0, 1fr); } }
 /* Contact topic carried from another page. */
 .portfolio .contact-topic { margin: 0 0 var(--space-12); font-weight: 600; color: var(--md-primary); }
+/* Home books (v0.33.14): static list, not CMS-managed — edit index.html. */
+.book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+.book-card { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-16); align-items: start; padding: var(--space-24) var(--space-16); background: var(--md-surface); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg); }
+.book-card-cover { display: block; border-radius: var(--md-shape-xs); }
+.book-card-cover img { display: block; width: 100%; height: auto; border-radius: var(--md-shape-xs); box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.book-card h3 { margin: 0 0 var(--space-8); font-size: var(--md-title-medium); }
+.book-card p { margin: 0 0 var(--space-8); color: var(--md-on-surface-variant); }
+.book-card-format { font-size: var(--md-label-large); }
+@media (max-width: 1099px) { .book-grid { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .book-card { grid-template-columns: 80px 1fr; padding: var(--space-16); } }
+.book-card .card-link { margin-top: var(--space-8); white-space: nowrap; }

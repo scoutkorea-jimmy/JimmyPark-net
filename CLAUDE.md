@@ -795,7 +795,7 @@ Routing: files under `functions/` map to paths; a leading `_` excludes a file fr
 
 - **Changing `assets/site.css` → bump its `?v=` token in every page and `functions/_insights-shell.js`.** Cloudflare serves
   assets with `max-age=14400` despite `_headers` `no-cache`, so returning browsers keep the old stylesheet for up to
-  four hours (2026-12-01: the new article book card showed unstyled for the owner). v0.33.10 uses `site.css?v=0.33.10`.
+  four hours (2026-12-01: the new article book card showed unstyled for the owner). v0.33.14 uses `site.css?v=0.33.14`.
 ```bash
 # From ~/Developer/jimmypark-net, on a clean main that matches origin/main:
 scripts/deploy.sh                 # committed main, then live checks
