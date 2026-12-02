@@ -99,11 +99,11 @@ a:hover{color:#2b1d12}
 }
 main{flex:1 0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.poster{display:block;width:100%;max-width:360px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#3d2a1b}
+.poster{display:block;width:100%;max-width:360px;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:#3d2a1b}
 .poster img{display:block;width:100%;height:100%;object-fit:cover}
 .poster-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed #6b5a4a;background:transparent;color:#d8c6ad;font-size:15px}
 .board td.thumb{width:72px;padding-right:0}
-.poster-sm{width:56px;height:75px;aspect-ratio:auto;border-radius:6px;background:#efe6d6}
+.poster-sm{width:56px;height:79px;aspect-ratio:auto;border-radius:6px;background:#efe6d6}
 .poster-sm.poster-empty{border:1.5px dashed #d9c6a6;background:transparent}
-td.thumb img{width:56px;height:75px;object-fit:cover;border-radius:6px;display:block}
+td.thumb img{width:56px;height:79px;object-fit:cover;border-radius:6px;display:block}
 @media (max-width:640px){.board-ev tr{grid-template-columns:auto 1fr auto;column-gap:14px}.board-ev td.thumb{grid-row:1/span 3;width:auto}.board-ev td.title{grid-column:2/-1;order:0}}
