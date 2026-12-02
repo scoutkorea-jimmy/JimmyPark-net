@@ -29,10 +29,10 @@ a:hover{color:#2b1d12}
 .btn[aria-disabled=true]{background:#efe6d6;color:#6b5a4a;border-color:#efe6d6;box-shadow:none;cursor:not-allowed}
 
 .top{background:#ffd84a}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:16px;padding-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:16px;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2b1d12;font-size:21px;font-weight:900;letter-spacing:-.03em}
 .brand:hover{color:#2b1d12}
-.nav{display:flex;flex-wrap:wrap;gap:2px 24px;font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:2px 24px;font-weight:500;margin-left:auto}
 .nav a{color:#2b1d12;text-decoration:none;padding:10px 2px;border-bottom:2px solid transparent}
 .nav a:hover{border-bottom-color:#2b1d12;color:#2b1d12}
 .nav a[aria-current=page]{border-bottom-color:#c2410c;font-weight:700}
@@ -95,5 +95,6 @@ a:hover{color:#2b1d12}
   .board td.title{grid-column:1/-1;order:-1}
   .board td.num{text-align:left}
   .board .empty{grid-column:1/-1;padding:24px 0}
+  .board td.blank{display:none}
 }
 main{flex:1 0 auto}
