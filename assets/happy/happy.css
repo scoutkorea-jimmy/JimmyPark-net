@@ -1,0 +1,99 @@
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+@font-face{font-family:'WantedSansVariable';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030107@font-variable-1269/variable-1269/WantedSansVariable.woff2') format('woff2');font-weight:400 1000;font-display:swap}
+/* 국민행복포럼 임시 시안 (jimmypark.net/happy) — 2안 햇살 마당 */
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:#fffaf0;color:#2b1d12;font:16px/1.7 'WantedSansVariable','Wanted Sans Variable',-apple-system,sans-serif;word-break:keep-all}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+img{max-width:100%}
+::selection{background:#2b1d12;color:#ffd84a}
+input{caret-color:#c2410c}
+a{color:#9a3412;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#2b1d12}
+:focus-visible{outline:3px solid #2b1d12;outline-offset:3px}
+.serif{font-weight:760;letter-spacing:-.035em}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:12px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;border:2px solid transparent;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.btn svg{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:#c2410c;color:#fff;box-shadow:0 2px 0 #7c2d12}
+.btn-primary:hover{background:#9a3412;color:#fff}
+.btn-secondary{background:transparent;color:#2b1d12;border-color:#2b1d12}
+.btn-secondary:hover{background:#2b1d12;color:#ffd84a}
+.btn-dark{background:#2b1d12;color:#ffd84a}
+.btn-dark:hover{background:#000;color:#ffd84a}
+.btn-ghost-light{color:#fffaf0;border-color:#6b5a4a}
+.btn-ghost-light:hover{background:#fffaf0;color:#2b1d12}
+.btn-sm{height:42px;padding:0 16px;font-size:15px;border-radius:10px}
+.btn[aria-disabled=true]{background:#efe6d6;color:#6b5a4a;border-color:#efe6d6;box-shadow:none;cursor:not-allowed}
+
+.top{background:#ffd84a}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2b1d12;font-size:21px;font-weight:900;letter-spacing:-.03em}
+.brand:hover{color:#2b1d12}
+.nav{display:flex;flex-wrap:wrap;gap:2px 24px;font-weight:500}
+.nav a{color:#2b1d12;text-decoration:none;padding:10px 2px;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:#2b1d12;color:#2b1d12}
+.nav a[aria-current=page]{border-bottom-color:#c2410c;font-weight:700}
+.auth{display:flex;gap:8px}
+
+.page-head{background:#ffd84a;padding-top:24px;padding-bottom:48px}
+.crumb{font-size:14px;color:#4a3423;margin:0 0 8px}
+.crumb a{color:#4a3423}
+.page-head h1{margin:0;font-size:clamp(34px,4.6vw,52px);line-height:1.15;letter-spacing:-.03em}
+.page-head p{margin:12px 0 0;max-width:38em;font-size:17px;color:#3d2a1b}
+
+.section{padding-top:64px;padding-bottom:64px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px}
+.sec-head h2{margin:0;font-size:32px}
+.more{font-weight:700}
+.row-link{color:#2b1d12;text-decoration:none}
+.row-link:hover{color:#9a3412;text-decoration:underline}
+.muted{color:#5c4532}
+.note{font-size:14px;color:#5c4532}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.tabs a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;border:1.5px solid #d9c6a6;color:#2b1d12;text-decoration:none;font-weight:500}
+.tabs a:hover{border-color:#2b1d12}
+.tabs a[aria-current=true]{background:#2b1d12;border-color:#2b1d12;color:#ffd84a}
+
+.board{width:100%;border-collapse:collapse;border-top:2px solid #2b1d12}
+.board th{text-align:left;font-size:14px;font-weight:700;color:#4a3423;padding:12px 10px;border-bottom:1px solid #2b1d12;white-space:nowrap}
+.board td{padding:18px 10px;border-bottom:1px solid #e6d6bb;vertical-align:middle}
+.board td.title{font-size:17px;font-weight:700}
+.board td.num,.board th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board td.nowrap{white-space:nowrap}
+.board .empty{padding:40px 10px;text-align:center;color:#5c4532}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:#f3ece0;color:#4a3423;white-space:nowrap}
+.tag-hot{background:#ffe2d6;color:#9a3412}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:24px}
+.pager a,.pager span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border-radius:10px;text-decoration:none;color:#2b1d12;font-weight:500}
+.pager span[aria-current]{background:#2b1d12;color:#ffd84a}
+
+.dark{background:#2b1d12;color:#fffaf0}
+.program{margin:0;padding:0;list-style:none;border-top:1px solid #5c4532}
+.program li{display:flex;flex-wrap:wrap;gap:4px 24px;padding:16px 0;border-bottom:1px solid #5c4532}
+.program .role{flex:0 0 112px;color:#ffd84a;font-weight:700}
+.program .who{flex:1 1 240px}
+.program .sub{color:#d8c6ad}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;font-size:15px}
+.facts dt{color:#d8c6ad}
+.facts dd{margin:0}
+
+.letter{background:#ffd84a}
+.field{flex:1 1 240px;height:52px;padding:0 18px;font:inherit;font-size:16px;border-radius:12px;border:2px solid #2b1d12;background:#fffaf0;color:#2b1d12}
+
+.foot{background:#2b1d12;color:#eadcc8;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:32px;padding-bottom:32px}
+.foot a{color:#eadcc8}
+
+@media (max-width:640px){
+  .board thead{display:none}
+  .board tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid #e6d6bb}
+  .board td{border:0;padding:0}
+  .board td.title{grid-column:1/-1;order:-1}
+  .board td.num{text-align:left}
+  .board .empty{grid-column:1/-1;padding:24px 0}
+}
+main{flex:1 0 auto}
